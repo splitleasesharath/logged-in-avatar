@@ -1,20 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { LoggedInAvatarProps, MenuItem } from './types';
 import './LoggedInAvatar.css';
-import {
-  UserIcon,
-  ProposalIcon,
-  ListingIcon,
-  VideoIcon,
-  BookIcon,
-  DocumentIcon,
-  HeartIcon,
-  MessageIcon,
-  FolderIcon,
-  StarIcon,
-  MegaphoneIcon,
-  LogoutIcon,
-} from './icons';
 
 const LoggedInAvatar: React.FC<LoggedInAvatarProps> = ({
   user,
@@ -47,7 +33,7 @@ const LoggedInAvatar: React.FC<LoggedInAvatarProps> = ({
       {
         id: 'profile',
         label: 'My Profile',
-        icon: UserIcon,
+        icon: '/icons/User.svg',
         path: '/profile',
       },
     ];
@@ -57,7 +43,7 @@ const LoggedInAvatar: React.FC<LoggedInAvatarProps> = ({
       items.push({
         id: 'proposals',
         label: 'My Proposals',
-        icon: ProposalIcon,
+        icon: '/icons/Proposals-purple.svg',
         path: '/proposals',
         badgeCount: user.proposalsCount,
         badgeColor: 'purple',
@@ -69,7 +55,7 @@ const LoggedInAvatar: React.FC<LoggedInAvatarProps> = ({
       items.push({
         id: 'suggested-proposal',
         label: 'Suggested Proposal',
-        icon: ProposalIcon,
+        icon: '/icons/Proposals-purple.svg',
         path: '/guest-dashboard',
       });
     }
@@ -78,7 +64,7 @@ const LoggedInAvatar: React.FC<LoggedInAvatarProps> = ({
     items.push({
       id: 'listings',
       label: 'My Listings',
-      icon: ListingIcon,
+      icon: '/icons/Listing.svg',
       path: user.listingsCount > 1 ? '/host-overview' : user.listingsCount === 1 ? '/host-dashboard' : '/host-overview',
       badgeCount: user.listingsCount,
       badgeColor: 'purple',
@@ -88,7 +74,7 @@ const LoggedInAvatar: React.FC<LoggedInAvatarProps> = ({
     items.push({
       id: 'virtual-meetings',
       label: 'Virtual Meetings',
-      icon: VideoIcon,
+      icon: '/icons/virtual meeting.svg',
       path: user.userType === 'GUEST' ? '/guest-dashboard' : '/host-overview',
       badgeCount: user.virtualMeetingsCount,
       badgeColor: 'purple',
@@ -98,7 +84,7 @@ const LoggedInAvatar: React.FC<LoggedInAvatarProps> = ({
     items.push({
       id: 'house-manuals',
       label: 'House manuals & Visits',
-      icon: BookIcon,
+      icon: '/icons/House Manual 1.svg',
       path: user.userType === 'GUEST' ? '/guest-house-manual' : user.houseManualsCount === 1 ? '/host-house-manual' : '/host-overview',
     });
 
@@ -106,7 +92,7 @@ const LoggedInAvatar: React.FC<LoggedInAvatarProps> = ({
     items.push({
       id: 'leases',
       label: 'My Leases',
-      icon: DocumentIcon,
+      icon: '/icons/Leases-purple.svg',
       path: user.userType === 'GUEST' ? '/guest-leases' : '/host-leases',
       badgeCount: user.leasesCount,
       badgeColor: 'purple',
@@ -116,7 +102,7 @@ const LoggedInAvatar: React.FC<LoggedInAvatarProps> = ({
     items.push({
       id: 'favorites',
       label: 'My Favorite Listings',
-      icon: HeartIcon,
+      icon: '/icons/Favorite.svg',
       path: '/favorite-listings',
       badgeCount: user.favoritesCount,
       badgeColor: 'purple',
@@ -126,7 +112,7 @@ const LoggedInAvatar: React.FC<LoggedInAvatarProps> = ({
     items.push({
       id: 'messages',
       label: 'Messages',
-      icon: MessageIcon,
+      icon: '/icons/Message.svg',
       path: '/messaging',
       badgeCount: user.unreadMessagesCount,
       badgeColor: 'red',
@@ -136,7 +122,7 @@ const LoggedInAvatar: React.FC<LoggedInAvatarProps> = ({
     items.push({
       id: 'rental-application',
       label: 'Rental Application',
-      icon: FolderIcon,
+      icon: '/icons/suitcase-svgrepo-com 1.svg',
       path: user.userType === 'HOST' ? '/account' : '/rental-application',
     });
 
@@ -144,7 +130,7 @@ const LoggedInAvatar: React.FC<LoggedInAvatarProps> = ({
     items.push({
       id: 'reviews',
       label: 'Reviews Manager',
-      icon: StarIcon,
+      icon: '/icons/check green.svg',
       path: '/reviews-overview',
     });
 
@@ -152,7 +138,7 @@ const LoggedInAvatar: React.FC<LoggedInAvatarProps> = ({
     items.push({
       id: 'referral',
       label: 'Referral',
-      icon: MegaphoneIcon,
+      icon: '/icons/Referral.svg',
       path: '/referral',
     });
 
@@ -195,27 +181,24 @@ const LoggedInAvatar: React.FC<LoggedInAvatarProps> = ({
       {isOpen && (
         <div className="dropdown-menu">
           <div className="menu-container">
-            {menuItems.map((item) => {
-              const IconComponent = item.icon;
-              return (
-                <button
-                  key={item.id}
-                  className={`menu-item ${isActivePath(item.path) ? 'active' : ''}`}
-                  onClick={() => handleMenuItemClick(item)}
-                >
-                  <IconComponent className="menu-icon" />
-                  <span className="menu-label">{item.label}</span>
-                  {item.badgeCount !== undefined && item.badgeCount > 0 && (
-                    <span className={`notification-badge ${item.badgeColor}`}>
-                      {item.badgeCount}
-                    </span>
-                  )}
-                </button>
-              );
-            })}
+            {menuItems.map((item) => (
+              <button
+                key={item.id}
+                className={`menu-item ${isActivePath(item.path) ? 'active' : ''}`}
+                onClick={() => handleMenuItemClick(item)}
+              >
+                <img src={item.icon} alt="" className="menu-icon" />
+                <span className="menu-label">{item.label}</span>
+                {item.badgeCount !== undefined && item.badgeCount > 0 && (
+                  <span className={`notification-badge ${item.badgeColor}`}>
+                    {item.badgeCount}
+                  </span>
+                )}
+              </button>
+            ))}
 
             <button className="menu-item sign-out" onClick={handleSignOut}>
-              <LogoutIcon className="menu-icon" />
+              <img src="/icons/Log out.svg" alt="" className="menu-icon" />
               <span className="menu-label">Sign Out</span>
             </button>
           </div>

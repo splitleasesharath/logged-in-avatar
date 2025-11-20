@@ -18,7 +18,7 @@ export interface User {
 export interface MenuItem {
   id: string;
   label: string;
-  icon: React.ComponentType<{ className?: string }>;
+  icon: string;
   path: string;
   badgeCount?: number;
   badgeColor?: 'purple' | 'red';
